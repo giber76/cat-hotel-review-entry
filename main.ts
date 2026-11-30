@@ -12,6 +12,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "One star: the heated pool (his lap) drains without warning every time the lifeguard stands up.";
 
+// Gate: /output/entry.txt must hold 1-159 UTF-8 chars. Fail loudly
+// instead of submitting an out-of-range line.
+const MIN_LEN = 1;
+const MAX_LEN = 159;
+if (LINE.length < MIN_LEN || LINE.length > MAX_LEN) {
+  throw new Error(
+    `review line must be ${MIN_LEN}-${MAX_LEN} chars, got ${LINE.length}`,
+  );
+}
+
 const outDir =
   process.env.OUTPUT_DIR ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
